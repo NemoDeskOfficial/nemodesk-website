@@ -69,7 +69,7 @@ def show_contact_form():
     "I am a",
     ["Business owner", "Chartered Accountant", "Accounting firm", "Other"],
         )
-      message = st.text_area("How can we help?")
+        message = st.text_area("How can we help?")
         submitted = st.form_submit_button("Prepare enquiry", type="primary")
         if submitted:
             if not name.strip() or not email.strip() or not message.strip():
