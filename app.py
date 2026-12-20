@@ -27,6 +27,8 @@ BUSINESS_DESK_URL = "#business-desk"
 AUDIT_DESK_URL = "#audit-desk"
 
 st.session_state.setdefault("active_page", "Home")
+st.session_state.setdefault("login_message", "")
+st.session_state.setdefault("logged_in", False)
 st.session_state.setdefault("selected_product", None)
 st.session_state.setdefault("contact_message", "")
 
