@@ -102,7 +102,9 @@ with header_right:
                 st.session_state.active_page = item
                 st.rerun()
     with nav_cols[5]:
-        st.link_button("Login", APP_LOGIN_URL, use_container_width=True)
+    if st.button("Login", use_container_width=True):
+        st.session_state.active_page = "Login"
+        st.rerun()
     with nav_cols[6]:
         st.link_button("Get Started", APP_REGISTER_URL, type="primary", use_container_width=True)
 
