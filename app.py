@@ -32,7 +32,6 @@ st.session_state.setdefault("logged_in", False)
 st.session_state.setdefault("selected_product", None)
 st.session_state.setdefault("contact_message", "")
 
-NAV_ITEMS = ["Home", "Business Desk", "Audit Desk", "Features", "Contact"]
 
 # ---------- Reusable Python UI helpers ----------
 
@@ -95,12 +94,7 @@ with header_left:
     st.caption("One connected workspace")
 
 with header_right:
-    nav_cols = st.columns([1, 1.35, 1.15, 0.9, 0.8, 0.8, 1.0])
-    for col, item in zip(nav_cols[:5], NAV_ITEMS):
-        with col:
-            if st.button(item, key=f"nav_{item}", use_container_width=True):
-                st.session_state.active_page = item
-                st.rerun()
+    st.write("")
     with nav_cols[5]:
         if st.button("Login", use_container_width=True):
             st.session_state.active_page = "Login"
@@ -363,15 +357,7 @@ with footer1:
     st.markdown("### 🟦 NEMO DESK")
     st.write("One platform connecting businesses and their accountants.")
 with footer2:
-    st.markdown("**Explore**")
-    if st.button("Business Desk", key="footer_business"):
-        st.session_state.active_page = "Business Desk"
-        st.rerun()
-    if st.button("Audit Desk", key="footer_audit"):
-        st.session_state.active_page = "Audit Desk"
-        st.rerun()
-    if st.button("Login", key="footer_login"):
-        st.link_button("Continue to login", APP_LOGIN_URL)
+    st.write("")
 with footer3:
     st.markdown("**Information**")
     st.write("Privacy Policy · Terms and Conditions")
