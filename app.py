@@ -56,7 +56,7 @@ def product_card(title, headline, description, bullets, button_label, key):
 
 def workflow_step(number, title, description, icon):
     with st.container(border=True):
-        st.markdown(f"## {icon}  {number:02d}")
+        st.markdown(f"## {icon}  {str(number).zfill(2)}")
         st.subheader(title)
         st.write(description)
 
@@ -66,10 +66,10 @@ def show_contact_form():
         name = st.text_input("Your name")
         email = st.text_input("Email address")
         role = st.selectbox(
-            "I am a",
-            ["Business owner", "Chartered Accountant", "Accounting firm", "Other"],
+    "I am a",
+    ["Business owner", "Chartered Accountant", "Accounting firm", "Other"],
         )
-        message = st.text_area("How can we help?")
+      message = st.text_area("How can we help?")
         submitted = st.form_submit_button("Prepare enquiry", type="primary")
         if submitted:
             if not name.strip() or not email.strip() or not message.strip():
