@@ -335,7 +335,15 @@ elif page == "Features":
         with st.container(border=True):
             st.subheader(title)
             st.write(body)
-
+elif page == "Login":
+    st.caption("NEMO DESK / LOGIN")
+    st.title("Welcome Back.")
+    st.write("Sign-in functionality is under development.")
+    st.info("Your secure login system is not connected yet.")
+    if st.button("Back to Home"):
+        st.session_state.active_page = "Home"
+        st.rerun()
+        
 # ---------- Contact ----------
 
 elif page == "Contact":
