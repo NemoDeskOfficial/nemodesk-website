@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # Update these only after the real application destinations exist.
-APP_LOGIN_URL = "https://app.nemodesk.in/login"
+APP_LOGIN_URL = "#"
 APP_REGISTER_URL = "https://app.nemodesk.in/register"
 CONTACT_EMAIL = "contact@nemodesk.in"
 
