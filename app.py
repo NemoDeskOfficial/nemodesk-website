@@ -90,7 +90,15 @@ def show_contact_form():
 
 header_left, header_right = st.columns([1.25, 4.75], vertical_alignment="center")
 with header_left:
-    st.markdown("## 🟦 NEMO DESK")
+    st.markdown(
+    """
+    <div style="text-align: center; white-space: nowrap;
+                font-family: 'Samsung Sharp Sans', Arial, sans-serif;">
+        <span style="font-size: 18pt; font-weight: 700;">NEMO</span><span style="font-size: 14pt; font-weight: 600;"> DESK</span>
+    </div>
+    """,
+    unsafe_allow_html=True
+    )
     st.caption("One connected workspace")
 
 with header_right:
@@ -357,13 +365,7 @@ with footer3:
     st.markdown("**Information**")
     st.write("Privacy Policy · Terms and Conditions")
     st.write(f"Contact: {CONTACT_EMAIL}")
-
 st.caption(
-    f"© {datetime.now().year} NEMO DESK™ by NEMO TECHNOLOGIES PVT LTD. "
-    "All Rights Reserved."
-)
-st.caption(
-    "Prototype note: replace placeholder URLs and contact details with verified destinations. "
-    "Add production authentication, database, consent-based analytics, security controls, "
-    "privacy/terms pages and tested integrations before public launch."
+    "© 2026 NEMO TECHNOLOGIES PRIVATE LIMITED. "
+    "All Rights Reserved. Designed by Kanseka Balaji."
 )
