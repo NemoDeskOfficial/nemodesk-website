@@ -262,59 +262,50 @@ if page == "Home":
 
 elif page == "Business Desk":
     st.caption("NEMO DESK / BUSINESS DESK")
-    st.title("Run Your Business Smarter.")
-    st.write("A workspace concept for shops, traders and business owners.")
-    st.info(
-        "This is a product introduction page. Only describe or enable workflows "
-        "that are implemented in the connected Business Desk application."
-    )
-    st.subheader("Everyday business workflows")
-    cols = st.columns(3)
-    for col, title, detail in zip(
-        cols,
-        ["Billing & documents", "Stock & inventory", "Payments & records"],
-        [
-            "Keep sales and purchase documents organised.",
-            "Review stock and inventory information.",
-            "Track business records, payments and receivables.",
-        ],
-    ):
-        with col:
-            with st.container(border=True):
-                st.subheader(title)
-                st.write(detail)
-    st.subheader("Work with your Chartered Accountant")
-    st.write("Share selected records through controlled access when the integration is available.")
-    st.link_button("Open Business Desk", APP_LOGIN_URL, type="primary")
+    st.title("Business Desk Enquiry")
+    st.write("Tell us about your business and how NEMO Desk can help.")
+
+    with st.form("business_enquiry_form"):
+        enquiry_type = "Business Desk"
+        name = st.text_input("Full Name")
+        company = st.text_input("Business / Company Name")
+        email = st.text_input("Email Address")
+        phone = st.text_input("Phone Number")
+        message = st.text_area("Your Requirements")
+
+        submitted = st.form_submit_button("Submit Enquiry")
+
+        if submitted:
+            if name and email and message:
+                st.success("Your Business Desk enquiry is ready.")
+            else:
+                st.warning("Please enter your name, email address and requirements.")
+
 
 # ---------- Audit Desk destination ----------
 
+
 elif page == "Audit Desk":
     st.caption("NEMO DESK / AUDIT DESK")
-    st.title("Manage Your CA Practice Better.")
-    st.write("A workspace concept for Chartered Accountants and accounting firms.")
-    st.info(
-        "This is a product introduction page. Only describe or enable workflows "
-        "that are implemented in the connected Audit Desk application."
-    )
-    st.subheader("Accounting practice workflows")
-    cols = st.columns(3)
-    for col, title, detail in zip(
-        cols,
-        ["Client management", "Bookkeeping & GST", "Reports & audit"],
-        [
-            "Organise client information and records.",
-            "Support bookkeeping and GST review workflows.",
-            "Keep financial reports and audit activities organised.",
-        ],
-    ):
-        with col:
-            with st.container(border=True):
-                st.subheader(title)
-                st.write(detail)
-    st.subheader("Connected client records")
-    st.write("Work with business-shared records through permissions controlled by the business.")
-    st.link_button("Open Audit Desk", APP_LOGIN_URL, type="primary")
+    st.title("Audit Desk Enquiry")
+    st.write("Tell us about your CA practice and how NEMO Desk can help.")
+
+    with st.form("audit_enquiry_form"):
+        enquiry_type = "Audit Desk"
+        name = st.text_input("Full Name")
+        company = st.text_input("CA Firm / Company Name")
+        email = st.text_input("Email Address")
+        phone = st.text_input("Phone Number")
+        message = st.text_area("Your Requirements")
+
+        submitted = st.form_submit_button("Submit Enquiry")
+
+        if submitted:
+            if name and email and message:
+                st.success("Your Audit Desk enquiry is ready.")
+            else:
+                st.warning("Please enter your name, email address and requirements.")
+
 
 # ---------- Features ----------
 
