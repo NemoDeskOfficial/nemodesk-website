@@ -15,7 +15,53 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #F7F4EA;
+        color: #263A32;
+    }
 
+    h1, h2, h3, h4 {
+        color: #173D32 !important;
+    }
+
+    [data-testid="stHeader"] {
+        background-color: #F7F4EA;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF;
+        border-color: #E5E0D2;
+        border-radius: 14px;
+    }
+
+    .stButton > button {
+        background-color: #173D32;
+        color: #FFFFFF;
+        border: 1px solid #B89A55;
+        border-radius: 9px;
+    }
+
+    .stButton > button:hover {
+        background-color: #245746;
+        color: #FFFFFF;
+        border-color: #B89A55;
+    }
+
+    input, textarea {
+        background-color: #EAF2F7 !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E5E0D2;
+        border-radius: 10px;
+        padding: 12px;
+    }
+</style>
+""", unsafe_allow_html=True)
 # Update these only after the real application destinations exist.
 APP_LOGIN_URL = "#"
 APP_REGISTER_URL = "https://app.nemodesk.in/register"
@@ -91,15 +137,17 @@ def show_contact_form():
 header_left, header_right = st.columns([1.25, 4.75], vertical_alignment="center")
 with header_left:
     st.markdown(
-    """
-    <div style="text-align: center; white-space: nowrap;
-                font-family: 'Samsung Sharp Sans', Arial, sans-serif;">
-        <span style="font-size: 18pt; font-weight: 700;">NEMO</span><span style="font-size: 14pt; font-weight: 600;"> DESK</span>
-    </div>
-    """,
-    unsafe_allow_html=True
+        """
+        <div style="text-align: left; white-space: nowrap;
+                    font-family: 'Samsung Sharp Sans', Arial, sans-serif;">
+            <span style="font-size: 20pt; font-weight: 700;">NEMO</span><span style="font-size: 14pt; font-weight: 600;"> DESK</span>
+            <div style="font-size: 11pt; margin-top: 4px;">
+                One connected workspace
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
-    st.caption("One connected workspace")
 
 with header_right:
     st.write("")
@@ -136,10 +184,16 @@ if page == "Home":
         st.container(border=True)
         st.subheader("NEMO Desk workspace preview")
         st.caption("Illustrative interface preview — replace with verified product screenshots.")
-        metric1, metric2, metric3 = st.columns(3)
-        metric1.metric("Workspace", "Business")
-        metric2.metric("Records", "Organised")
-        metric3.metric("Review", "In control")
+        metric1, metric2, metric3 = st.columns([1, 1.35, 1.35])
+
+        with metric1:
+            st.metric("Workspace", "Business")
+
+        with metric2:
+            st.metric("Records", "Organised")
+
+        with metric3:
+            st.metric("Review", "In control")
         st.divider()
         st.markdown("#### Connected workspaces")
         st.info("🏪  Business Desk  ·  Billing, documents, stock and records")
@@ -357,6 +411,6 @@ with footer3:
     st.write("Privacy Policy · Terms and Conditions")
     st.write(f"Contact: {CONTACT_EMAIL}")
 st.caption(
-    "© 2026 NEMO TECHNOLOGIES PRIVATE LIMITED. "
-    "All Rights Reserved. Designed by Kanseka Balaji."
+    "© 2026 NEMO TECHNOLOGIES PRIVATE LIMITED. All Rights Reserved."
 )
+st.caption("Designed by Kanseka Balaji.")
