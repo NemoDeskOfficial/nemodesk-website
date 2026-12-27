@@ -206,55 +206,33 @@ if page == "Home":
             "operations, records and decisions."
         )
 
-        st.markdown("""
-<style>
-.nemo-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    width: 100%;
-}
+        preview1, preview2, preview3 = st.columns(3)
 
-.nemo-preview-card {
-    background: #FFFFFF;
-    border: 1px solid #E5E0D2;
-    border-radius: 12px;
-    padding: 16px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
+        with preview1:
+            st.container(border=True)
+            st.markdown("#### Business Operations")
+            st.write(
+                "Manage daily activities, billing, purchases, "
+                "sales, stock and business workflows."
+            )
 
-.nemo-preview-card h4 {
-    color: #173D32;
-    font-size: 17px;
-    margin: 0 0 8px 0;
-}
+        with preview2:
+            st.container(border=True)
+            st.markdown("#### Organised Records")
+            st.write(
+                "Keep business documents, bills and important "
+                "records organised in one workspace."
+            )
 
-.nemo-preview-card p {
-    color: #263A32;
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-}
-</style>
+        with preview3:
+            st.container(border=True)
+            st.markdown("#### Review & Control")
+            st.write(
+                "Review information, monitor workflows and keep "
+                "important decisions under human control."
+            )
 
-<div class="nemo-preview-grid">
-    <div class="nemo-preview-card">
-        <h4>Business Operations</h4>
-        <p>Manage daily activities, billing, purchases, sales, stock and business workflows.</p>
-    </div>
-
-    <div class="nemo-preview-card">
-        <h4>Organised Records</h4>
-        <p>Keep business documents, bills and important records organised in one workspace.</p>
-    </div>
-
-    <div class="nemo-preview-card">
-        <h4>Review & Control</h4>
-        <p>Review information, monitor workflows and keep important decisions under human control.</p>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+        
 
         st.markdown("#### Connected workspaces")
         st.info("🏪 Business Desk · Billing, documents, stock and records")
