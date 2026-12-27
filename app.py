@@ -257,10 +257,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
         st.markdown("#### Connected workspaces")
-        st.info("🏪  Business Desk  ·  Billing, documents, stock and records")
-        st.success("📚  Audit Desk  ·  Client accounting and compliance workflows")
+        st.info("🏪 Business Desk · Billing, documents, stock and records")
+        st.success("📚 Audit Desk · Client accounting and compliance workflows")
         st.caption("Use actual NEMO Desk screenshots here when they are available.")
-
         st.divider()
     section_heading(
         "Two desks. One platform.",
