@@ -441,6 +441,10 @@ elif page == "Inquiry Form":
         st.rerun()
 
     st.caption("NEMO DESK / INQUIRY")
+    st.markdown(
+        "<script>window.parent.scrollTo(0, 0);</script>",
+        unsafe_allow_html=True
+     )
     st.title("Inquiry Form")
     st.write("Tell us about your requirements and how NEMO Desk can help.")
 
