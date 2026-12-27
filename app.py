@@ -256,7 +256,6 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
-        st.divider()
         st.markdown("#### Connected workspaces")
         st.info("🏪  Business Desk  ·  Billing, documents, stock and records")
         st.success("📚  Audit Desk  ·  Client accounting and compliance workflows")
