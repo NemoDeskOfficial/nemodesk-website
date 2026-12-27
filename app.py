@@ -336,7 +336,7 @@ if page == "Home":
         "Your Business and Your CA, Connected.",
         "Businesses can share relevant purchase bills, sales bills and bank statements with their Chartered Accountant. The CA can work with organised client records through Audit Desk.",
     )
-      flow = st.columns([1, 0.25, 1, 0.25, 1], vertical_alignment="center")
+    flow = st.columns([1, 0.25, 1, 0.25, 1], vertical_alignment="center")
 
     with flow[0]:
         st.markdown("""
