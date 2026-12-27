@@ -261,7 +261,7 @@ st.markdown("""
         st.success("📚  Audit Desk  ·  Client accounting and compliance workflows")
         st.caption("Use actual NEMO Desk screenshots here when they are available.")
 
-    st.divider()
+        st.divider()
     section_heading(
         "Two desks. One platform.",
         "A clearer way for businesses and CAs to work together.",
