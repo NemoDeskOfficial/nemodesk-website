@@ -198,16 +198,15 @@ if page == "Home":
                 st.session_state.active_page = "Audit Desk"
                 st.rerun()
         st.caption("For shops, traders, business owners, Chartered Accountants and accounting firms.")
-
     with right:
         st.container(border=True)
         st.subheader("Your Business Operating System")
         st.caption(
             "One connected workspace to manage daily business "
             "operations, records and decisions."
-)
+        )
 
-st.markdown("""
+        st.markdown("""
 <style>
 .nemo-preview-grid {
     display: grid;
@@ -256,11 +255,13 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
         st.markdown("#### Connected workspaces")
         st.info("🏪 Business Desk · Billing, documents, stock and records")
         st.success("📚 Audit Desk · Client accounting and compliance workflows")
         st.caption("Use actual NEMO Desk screenshots here when they are available.")
         st.divider()
+    
     section_heading(
         "Two desks. One platform.",
         "A clearer way for businesses and CAs to work together.",
