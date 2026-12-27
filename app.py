@@ -199,41 +199,75 @@ if page == "Home":
                 st.rerun()
         st.caption("For shops, traders, business owners, Chartered Accountants and accounting firms.")
     with right:
-        st.container(border=True)
-        st.subheader("Your Business Operating System")
-        st.caption(
-            "One connected workspace to manage daily business "
-            "operations, records and decisions."
-        )
+        
+
+        
+        st.markdown("""
+<style>
+.nemo-green-card {
+    background-color: #173D32;
+    border: 1px solid #B89A55;
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 175px;
+    color: #F7F4EA;
+}
+.nemo-green-card h4 {
+    color: #F7F4EA !important;
+    font-size: 17px;
+    margin-top: 0;
+}
+.nemo-green-card p {
+    color: #F7F4EA;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.nemo-os-heading {
+    background: #173D32;
+    border-bottom: 3px solid #B89A55;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+.nemo-os-heading h3,
+.nemo-os-heading p {
+    color: #F7F4EA !important;
+}
+</style>
+
+<div class="nemo-os-heading">
+    <h3>Your Business Operating System</h3>
+    <p>One connected workspace to manage daily business operations, records and decisions.</p>
+</div>
+""", unsafe_allow_html=True)
 
         preview1, preview2, preview3 = st.columns(3)
 
         with preview1:
-            st.container(border=True)
-            st.markdown("#### Business Operations")
-            st.write(
-                "Manage daily activities, billing, purchases, "
-                "sales, stock and business workflows."
-            )
+            st.markdown("""
+<div class="nemo-green-card">
+    <h4>Business Operations</h4>
+    <p>Manage daily activities, billing, purchases, sales, stock and business workflows.</p>
+</div>
+""", unsafe_allow_html=True)
 
         with preview2:
-            st.container(border=True)
-            st.markdown("#### Organised Records")
-            st.write(
-                "Keep business documents, bills and important "
-                "records organised in one workspace."
-            )
+            st.markdown("""
+<div class="nemo-green-card">
+    <h4>Organised Records</h4>
+    <p>Keep business documents, bills and important records organised in one workspace.</p>
+</div>
+""", unsafe_allow_html=True)
 
         with preview3:
-            st.container(border=True)
-            st.markdown("#### Review & Control")
-            st.write(
-                "Review information, monitor workflows and keep "
-                "important decisions under human control."
-            )
+            st.markdown("""
+<div class="nemo-green-card">
+    <h4>Review & Control</h4>
+    <p>Review information, monitor workflows and keep important decisions under human control.</p>
+</div>
+""", unsafe_allow_html=True)
 
         
-
         st.markdown("#### Connected workspaces")
         st.info("🏪 Business Desk · Billing, documents, stock and records")
         st.success("📚 Audit Desk · Client accounting and compliance workflows")
@@ -302,24 +336,49 @@ if page == "Home":
         "Your Business and Your CA, Connected.",
         "Businesses can share relevant purchase bills, sales bills and bank statements with their Chartered Accountant. The CA can work with organised client records through Audit Desk.",
     )
-    flow = st.columns([1, 0.35, 1, 0.35, 1], vertical_alignment="center")
+      flow = st.columns([1, 0.25, 1, 0.25, 1], vertical_alignment="center")
+
     with flow[0]:
-        st.container(border=True)
-        st.markdown("### 🏪 Business Desk")
-        st.caption("Business records")
+        st.markdown("""
+<div style="background:#173D32; color:#F7F4EA; padding:20px; border-radius:12px; border-bottom:3px solid #B89A55; text-align:center;">
+    <h3 style="color:#F7F4EA;">🏪 Business Desk</h3>
+    <p>Business records and operations</p>
+</div>
+""", unsafe_allow_html=True)
+        if st.button("Know More", key="flow_business", use_container_width=True):
+            st.session_state.selected_product = "Business Desk"
+            st.session_state.active_page = "Inquiry Form"
+            st.rerun()
+
     with flow[1]:
         st.markdown("## →")
+
     with flow[2]:
-        st.container(border=True)
-        st.markdown("### 🔐 Secure sharing")
-        st.caption("Business-controlled access")
+        st.markdown("""
+<div style="background:#173D32; color:#F7F4EA; padding:20px; border-radius:12px; border-bottom:3px solid #B89A55; text-align:center;">
+    <h3 style="color:#F7F4EA;">🔐 Secure Sharing</h3>
+    <p>Business-controlled access</p>
+</div>
+""", unsafe_allow_html=True)
+        if st.button("Know More", key="flow_sharing", use_container_width=True):
+            st.session_state.selected_product = "Secure Sharing"
+            st.session_state.active_page = "Inquiry Form"
+            st.rerun()
+
     with flow[3]:
         st.markdown("## →")
+
     with flow[4]:
-        st.container(border=True)
-        st.markdown("### 📚 Audit Desk")
-        st.caption("CA workspace")
-    st.caption("Sharing permissions should be controlled by the business user and disconnectable when the relevant feature is implemented.")
+        st.markdown("""
+<div style="background:#173D32; color:#F7F4EA; padding:20px; border-radius:12px; border-bottom:3px solid #B89A55; text-align:center;">
+    <h3 style="color:#F7F4EA;">📚 Audit Desk</h3>
+    <p>CA workspace</p>
+</div>
+""", unsafe_allow_html=True)
+        if st.button("Know More", key="flow_audit", use_container_width=True):
+            st.session_state.selected_product = "Audit Desk"
+            st.session_state.active_page = "Inquiry Form"
+            st.rerun()
 
     st.divider()
     section_heading("Why NEMO Desk", "Work with more clarity.")
@@ -332,7 +391,7 @@ if page == "Home":
     ]
     for col, (title, body) in zip(benefits, benefit_data):
         with col:
-            with st.container(border=True):
+            
                 st.subheader(title)
                 st.write(body)
 
@@ -376,7 +435,32 @@ elif page == "Business Desk":
                 st.success("Your Business Desk enquiry is ready.")
             else:
                 st.warning("Please enter your name, email address and requirements.")
+elif page == "Inquiry Form":
+    if st.button("← Back to Home"):
+        st.session_state.active_page = "Home"
+        st.rerun()
 
+    st.caption("NEMO DESK / INQUIRY")
+    st.title("Inquiry Form")
+    st.write("Tell us about your requirements and how NEMO Desk can help.")
+
+    selected_area = st.session_state.get("selected_product") or "General Inquiry"
+    st.write(f"**Enquiry about:** {selected_area}")
+
+    with st.form("general_inquiry_form"):
+        name = st.text_input("Full Name")
+        company = st.text_input("Business / Company Name")
+        email = st.text_input("Email Address")
+        phone = st.text_input("Phone Number")
+        message = st.text_area("Your Requirements")
+
+        submitted = st.form_submit_button("Submit Inquiry")
+
+        if submitted:
+            if name.strip() and email.strip() and message.strip():
+                st.success("Your inquiry details are ready.")
+            else:
+                st.warning("Please enter your name, email address and requirements.")
 
 # ---------- Audit Desk destination ----------
 
