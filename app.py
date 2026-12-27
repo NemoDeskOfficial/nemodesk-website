@@ -134,24 +134,42 @@ def show_contact_form():
 
 # ---------- Header and navigation ----------
 
-header_left, header_right = st.columns([1.25, 4.75], vertical_alignment="center")
-with header_left:
-    st.markdown(
-        """
-        <div style="text-align: left; white-space: nowrap;
-                    font-family: 'Samsung Sharp Sans', Arial, sans-serif;">
-            <span style="font-size: 20pt; font-weight: 700;">NEMO</span><span style="font-size: 14pt; font-weight: 600;"> DESK</span>
-            <div style="font-size: 11pt; margin-top: 4px;">
-                One connected workspace
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+st.markdown("""
+<style>
+.nemo-header {
+    background-color: #173D32;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border-bottom: 4px solid #B89A55;
+    margin-bottom: 12px;
+}
 
-with header_right:
-    st.write("")
-    
+.nemo-logo {
+    color: #F7F4EA;
+    font-family: Arial, sans-serif;
+    font-size: 26pt;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.nemo-logo span {
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+.nemo-tagline {
+    color: #F7F4EA;
+    font-size: 11pt;
+    margin-top: 7px;
+}
+</style>
+
+<div class="nemo-header">
+    <div class="nemo-logo">NEMO<span> DESK</span></div>
+    <div class="nemo-tagline">One connected workspace</div>
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 
