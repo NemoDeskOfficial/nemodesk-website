@@ -181,11 +181,12 @@ if page == "Home":
     left, right = st.columns([1.08, 0.92], gap="large", vertical_alignment="center")
     with left:
         st.caption("BUSINESS MANAGEMENT  •  CA PRACTICE WORKSPACE")
-        st.title("Your Business. Your Accounts. One Connected Workspace.")
+        st.title("Your Business. One Powerful Operating System.")
         st.write(
-            "Simplify business operations and accounting workflows with NEMO Desk. "
-            "Manage documents, billing, stock, bookkeeping and compliance through "
-            "one connected platform."
+            "NEMO Desk is a connected Business Operating System "
+            "designed to bring everyday business operations, billing, "
+            "inventory, documents, records and accounting workflows "
+            "together in one organised workspace."
         )
         a, b = st.columns(2)
         with a:
@@ -200,18 +201,61 @@ if page == "Home":
 
     with right:
         st.container(border=True)
-        st.subheader("NEMO Desk workspace preview")
-        st.caption("Illustrative interface preview — replace with verified product screenshots.")
-        metric1, metric2, metric3 = st.columns([1, 1.35, 1.35])
+        st.subheader("Your Business Operating System")
+        st.caption(
+            "One connected workspace to manage daily business "
+            "operations, records and decisions."
+)
 
-        with metric1:
-            st.metric("Workspace", "Business")
+st.markdown("""
+<style>
+.nemo-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
 
-        with metric2:
-            st.metric("Records", "Organised")
+.nemo-preview-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E0D2;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
 
-        with metric3:
-            st.metric("Review", "In control")
+.nemo-preview-card h4 {
+    color: #173D32;
+    font-size: 17px;
+    margin: 0 0 8px 0;
+}
+
+.nemo-preview-card p {
+    color: #263A32;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+</style>
+
+<div class="nemo-preview-grid">
+    <div class="nemo-preview-card">
+        <h4>Business Operations</h4>
+        <p>Manage daily activities, billing, purchases, sales, stock and business workflows.</p>
+    </div>
+
+    <div class="nemo-preview-card">
+        <h4>Organised Records</h4>
+        <p>Keep business documents, bills and important records organised in one workspace.</p>
+    </div>
+
+    <div class="nemo-preview-card">
+        <h4>Review & Control</h4>
+        <p>Review information, monitor workflows and keep important decisions under human control.</p>
+    </div>
+</div>
+""", unsafe_allow_html=True)
         st.divider()
         st.markdown("#### Connected workspaces")
         st.info("🏪  Business Desk  ·  Billing, documents, stock and records")
