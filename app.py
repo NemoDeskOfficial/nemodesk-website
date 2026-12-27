@@ -315,6 +315,9 @@ if page == "Home":
 # ---------- Business Desk destination ----------
 
 elif page == "Business Desk":
+    if st.button("← Back to Home"):
+       st.session_state.active_page = "Home"
+       st.rerun()
     st.caption("NEMO DESK / BUSINESS DESK")
     st.title("Business Desk Enquiry")
     st.write("Tell us about your business and how NEMO Desk can help.")
@@ -340,6 +343,9 @@ elif page == "Business Desk":
 
 
 elif page == "Audit Desk":
+    if st.button("← Back to Home"):
+       st.session_state.active_page = "Home"
+       st.rerun()
     st.caption("NEMO DESK / AUDIT DESK")
     st.title("Audit Desk Enquiry")
     st.write("Tell us about your CA practice and how NEMO Desk can help.")
@@ -411,6 +417,6 @@ with footer3:
     st.write("Privacy Policy · Terms and Conditions")
     st.write(f"Contact: {CONTACT_EMAIL}")
 st.caption(
-    "© 2026 NEMO TECHNOLOGIES PRIVATE LIMITED. All Rights Reserved."
+    "© 2026 JSSS SERVICES LLC. All Rights Reserved."
 )
 st.caption("Designed by Kanseka Balaji.")
